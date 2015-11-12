@@ -140,3 +140,35 @@ This wiki page contains a list of the current admonition-like elements in the or
 - Note that the dimensions of the arrays are used the other way than in lisp to allow for faster searching.
 - Note that the auto-include-string is cleared when the master object is reloaded.
 - Note that the value of the argument is added to the light of the current object.
+
+### Summary
+
+I did a quick run through our admoniition-like constructs above to read and attempt a categorization of them, and compile a list of what circumstances describe most. In short, our admonitions generally exist to inform the reader something about:
+
+* documentation
+    * may trip you up (is incomplete, dated, difficult, superficial, or incorrect)
+    * some other document has additional relevant information
+* code/feature
+    * what risks does it pose?
+        * security
+        * bugs, code quality or maintenance cost
+            * unreliable (implementation may change) due to known bugs, provisional status, deprecation/removal
+            * behavior changed at some historical version (older un-updated code may now have subtle bugs; developers need to know this changed, etc.)
+            * works in some (usually benign) way you might not expect (may be counterintuitive/unobvious, or just differ from how other similar/popular systems/languages handle it)
+            - can be used for some task, but there's a better (often newer) way you should consider
+            - affected by implementation or hard limits of driver, underlying system, or dependencies
+            - has non-obvious usage requirements or prerequisites
+        * performance/stability impact (crashes, memory use, long execution, blocking requests)
+        * user experience (may strand, disconnect, unexpectedly message, mess up terminal)
+    * how does it fit into developer's big picture?
+        * you can accomplish some common task by doing X
+        * you may be reasonably trying to accomplish X by doing Y, but for <some> reason you should do Z instead
+        * you might expect X to work in some way, but it won't for <some> reason
+        * you can do some neat non-obvious thing
+
+### How others handle this
+
+- Python and numpy just use note (An especially important bit of information about an API that a user should be aware of when using whatever bit of API the note pertains to.) and warning (In the interest of not scaring users away from pages filled with warnings, this directive should only be chosen over note for information regarding the possibility of crashes, data loss, or security implications.)
+- openstack uses note (for a message of generic meaning.), warning (includes details that can be easily missed, but should not be ignored by a user and are valuable before proceeding.), caution (delivers information that prevents a user from mistakes and undesirable consequences when following the procedures.) and tip (wraps extra but helpful information.)
+- accesstomemory uses note (We often use them to point out things like, "you must be logged in and have sufficient edit permissions to perform this action. See: User roles."), tip (We use Tips to offer alternative workflows, handy links and reminders, or useful insights into the current instructions.), important (Use an Important admonition to make sure a user is aware of a key step, or understands the consequences of an action.) and warning (Warnings are used when an action will have irreversible consequences, such as deleting a record - or occasionally to mention a known bug, if we think it might be a while before we are able to resolve the issue.)
+- ceph uses tip, note, important (http://docs.ceph.com/docs/v0.79/start/documenting-ceph/)
